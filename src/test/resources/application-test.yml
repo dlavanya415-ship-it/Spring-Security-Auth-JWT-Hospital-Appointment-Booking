@@ -1,0 +1,13 @@
+server:
+  port: 0
+  address: 127.0.0.1
+
+app:
+  jwt:
+    issuer: medsecure-hospital-api-test
+    audience: medsecure-clinical-clients-test
+    expiration-seconds: 600
+    clock-skew-seconds: 15
+    minimum-key-bytes: 32
+  security:
+    cors-allowed-origins: http://127.0.0.1:3000

@@ -1,0 +1,6 @@
+{
+  "name": "MedSecure Hospital Appointment API",
+  "description": "Production-grade Hospital Appointment Booking backend API with stateless JWT authentication, role-based access control (PATIENT, DOCTOR, ADMIN), strict input sanitization, and timing instrumentation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

@@ -1,0 +1,29 @@
+services:
+  hospital-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: medsecure-hospital-api
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    user: "10001:10001"
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      SERVER_PORT: "8080"
+      # Bind inside container bridge when published strictly to host loopback 127.0.0.1:8080
+      SERVER_BIND_ADDRESS: "0.0.0.0"
+      JWT_SIGNING_KEY: "${JWT_SIGNING_KEY:?Set a >=32-byte high-entropy JWT_SIGNING_KEY before starting}"
+      JWT_ISSUER: "${JWT_ISSUER:-medsecure-hospital-api}"
+      JWT_AUDIENCE: "${JWT_AUDIENCE:-medsecure-clinical-clients}"
+      JWT_EXPIRATION_SECONDS: "${JWT_EXPIRATION_SECONDS:-900}"
+      JWT_CLOCK_SKEW_SECONDS: "${JWT_CLOCK_SKEW_SECONDS:-30}"
+      CORS_ALLOWED_ORIGINS: "${CORS_ALLOWED_ORIGINS:-http://127.0.0.1:3000,http://localhost:3000}"
+      ADMIN_BOOTSTRAP_PASSCODE: "${ADMIN_BOOTSTRAP_PASSCODE:-}"
+      SPRING_PROFILES_ACTIVE: "${SPRING_PROFILES_ACTIVE:-prod}"
+    restart: unless-stopped

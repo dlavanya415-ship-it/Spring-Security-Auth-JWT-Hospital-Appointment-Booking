@@ -1,0 +1,60 @@
+name: CI Security & Automated Test Suite
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  spring-boot-tests:
+    name: Spring Boot Maven Tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Run Spring Security & API Integration Tests
+        run: mvn -B test
+
+  node-express-tests-and-build:
+    name: Node API Tests, Lint & Build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run lint
+
+      - name: Run automated API & security tests
+        run: npm test
+
+      - name: Run JWT & RBAC timing benchmark
+        run: npm run bench
+
+      - name: Build production frontend
+        run: npm run build
